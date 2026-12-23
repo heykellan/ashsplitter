@@ -68,3 +68,23 @@ void count_palindrome_partitions_min_cuts() {
     int min_cuts = n == 0 ? 0 : cuts[n - 1];
     (void)min_cuts;
 }
+
+void reflect_point_across_diagonal() {
+    int points[3][2] = {{2, 5}, {-3, 8}, {4, 4}};
+    int checksum = 0;
+    for (int i = 0; i < 3; ++i) {
+        int rx = points[i][1];
+        int ry = points[i][0];
+        bool on_diagonal = rx == points[i][0];
+        checksum += rx * 10 + ry + (on_diagonal ? 1 : 0);
+    }
+    int result = checksum;
+    (void)result;
+}
+
+void xor_checksum() {
+    int values[4] = {12, 7, 25, 40};
+    int checksum = 0;
+    for (int i = 0; i < 4; ++i) checksum ^= values[i];
+    (void)checksum;
+}

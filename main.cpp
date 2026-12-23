@@ -10,6 +10,8 @@ int main() {
     arithmetic_sum();
     measure_look_and_say_length();
     count_palindrome_partitions_min_cuts();
+    reflect_point_across_diagonal();
+    xor_checksum();
     brisk_bridge();
     amber_delta();
     sable_canyon();
