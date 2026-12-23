@@ -1,0 +1,17 @@
+#include "gentle_vale.hh"
+
+extern "C" int radiant_beacon();
+extern "C" void brisk_bridge();
+extern "C" void amber_delta();
+extern "C" void sable_canyon();
+
+int main() {
+    cocktail_shaker_sort();
+    arithmetic_sum();
+    measure_look_and_say_length();
+    count_palindrome_partitions_min_cuts();
+    brisk_bridge();
+    amber_delta();
+    sable_canyon();
+    return radiant_beacon();
+}

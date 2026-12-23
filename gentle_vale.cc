@@ -1,0 +1,70 @@
+#include "gentle_vale.hh"
+
+void cocktail_shaker_sort() {
+    std::vector<int> v = {12, 3, 19, 7, 1, 15, 9, 4, 11};
+    std::size_t left = 0, right = v.size() - 1;
+    int rounds = 0;
+    while (left < right) {
+        for (std::size_t i = left; i < right; ++i)
+            if (v[i] > v[i + 1]) { int t = v[i]; v[i] = v[i + 1]; v[i + 1] = t; }
+        --right;
+        for (std::size_t i = right; i > left; --i)
+            if (v[i - 1] > v[i]) { int t = v[i]; v[i] = v[i - 1]; v[i - 1] = t; }
+        ++left;
+        ++rounds;
+    }
+    long weighted = 0;
+    for (std::size_t i = 0; i < v.size(); ++i) weighted += static_cast<long>(v[i]) * static_cast<long>(i * i);
+    (void)rounds;
+    (void)weighted;
+}
+
+void arithmetic_sum() {
+    int first = 3, diff = 4, count = 9;
+    int last = first + diff * (count - 1);
+    int total = (first + last) * count / 2;
+    (void)total;
+}
+
+void measure_look_and_say_length() {
+    std::string term = "1";
+    std::vector<std::size_t> lengths;
+    for (int generation = 0; generation < 15; ++generation) {
+        std::string next;
+        std::size_t i = 0;
+        while (i < term.size()) {
+            std::size_t j = i;
+            while (j < term.size() && term[j] == term[i]) ++j;
+            next += std::to_string(j - i);
+            next += term[i];
+            i = j;
+        }
+        term = next;
+        lengths.push_back(term.size());
+    }
+    std::size_t final_length = lengths.back();
+    (void)final_length;
+}
+
+void count_palindrome_partitions_min_cuts() {
+    std::string s = "aabcb";
+    const std::size_t n = s.size();
+    std::vector<std::vector<char>> pal(n, std::vector<char>(n, 0));
+    for (std::size_t i = 0; i < n; ++i) pal[i][i] = 1;
+    for (std::size_t len = 2; len <= n; ++len) {
+        for (std::size_t i = 0; i + len <= n; ++i) {
+            std::size_t j = i + len - 1;
+            bool inner = (len == 2) || pal[i + 1][j - 1];
+            pal[i][j] = (s[i] == s[j] && inner) ? 1 : 0;
+        }
+    }
+    std::vector<int> cuts(n, 0);
+    for (std::size_t j = 0; j < n; ++j) {
+        if (pal[0][j]) continue;
+        cuts[j] = static_cast<int>(j);
+        for (std::size_t i = 1; i <= j; ++i)
+            if (pal[i][j] && cuts[i - 1] + 1 < cuts[j]) cuts[j] = cuts[i - 1] + 1;
+    }
+    int min_cuts = n == 0 ? 0 : cuts[n - 1];
+    (void)min_cuts;
+}

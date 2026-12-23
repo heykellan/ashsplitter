@@ -1,0 +1,7 @@
+#include <string>
+#include <vector>
+
+void cocktail_shaker_sort();
+void arithmetic_sum();
+void measure_look_and_say_length();
+void count_palindrome_partitions_min_cuts();
