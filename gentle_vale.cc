@@ -132,3 +132,43 @@ void build_heap_bottom_up() {
     int result = valid ? swaps : -1;
     (void)result;
 }
+
+void encode_base58_number() {
+    const std::string alphabet = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+    std::vector<unsigned int> bytes = {0u, 0u, 57u, 200u, 13u};
+    std::size_t leading_zeros = 0; std::string encoded;
+    while (leading_zeros < bytes.size() && bytes[leading_zeros] == 0u) ++leading_zeros;
+    std::vector<unsigned int> work(bytes);
+    bool nonzero = leading_zeros < work.size();
+    while (nonzero) {
+        unsigned int remainder = 0u;
+        nonzero = false;
+        for (std::size_t i = leading_zeros; i < work.size(); ++i) {
+            unsigned int current = remainder * 256u + work[i];
+            work[i] = current / 58u;
+            remainder = current % 58u;
+            if (work[i] != 0u) nonzero = true;
+        }
+        encoded.insert(encoded.begin(), alphabet[remainder]);
+    }
+    encoded.insert(0, leading_zeros, '1');
+    std::size_t result = encoded.size() * 100 + static_cast<unsigned char>(encoded[0]);
+    (void)result;
+}
+
+void camel_to_snake_case() {
+    std::string camel = "parseHttpResponseHeader";
+    std::string snake;
+    for (std::size_t i = 0; i < camel.size(); ++i) {
+        char c = camel[i];
+        if (c >= 'A' && c <= 'Z') {
+            if (i > 0) snake.push_back('_');
+            snake.push_back(static_cast<char>(c + 32));
+        } else {
+            snake.push_back(c);
+        }
+    }
+    std::size_t underscores = 0;
+    for (char c : snake) if (c == '_') ++underscores;
+    (void)underscores;
+}

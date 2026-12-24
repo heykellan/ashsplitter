@@ -9,3 +9,5 @@ void reflect_point_across_diagonal();
 void xor_checksum();
 void check_bipartite_coloring();
 void build_heap_bottom_up();
+void encode_base58_number();
+void camel_to_snake_case();

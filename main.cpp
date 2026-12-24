@@ -14,6 +14,8 @@ int main() {
     xor_checksum();
     check_bipartite_coloring();
     build_heap_bottom_up();
+    encode_base58_number();
+    camel_to_snake_case();
     brisk_bridge();
     amber_delta();
     sable_canyon();
