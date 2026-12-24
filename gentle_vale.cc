@@ -88,3 +88,47 @@ void xor_checksum() {
     for (int i = 0; i < 4; ++i) checksum ^= values[i];
     (void)checksum;
 }
+
+void check_bipartite_coloring() {
+    std::vector<std::vector<int>> adj = {
+        {0, 1, 0, 1, 0, 0}, {1, 0, 1, 0, 0, 1}, {0, 1, 0, 1, 0, 0}, {1, 0, 1, 0, 1, 0},
+        {0, 0, 0, 1, 0, 1}, {0, 1, 0, 0, 1, 0}};
+    std::vector<int> color(6, -1); bool bipartite = true;
+    for (int start = 0; start < 6 && bipartite; ++start) {
+        if (color[start] >= 0) continue;
+        std::vector<int> queue = {start};
+        color[start] = 0;
+        for (std::size_t h = 0; h < queue.size() && bipartite; ++h) {
+            int u = queue[h];
+            for (int v = 0; v < 6; ++v) {
+                if (!adj[u][v]) continue;
+                if (color[v] < 0) { color[v] = 1 - color[u]; queue.push_back(v); }
+                else if (color[v] == color[u]) bipartite = false;
+            }
+        }
+    }
+    int result = bipartite ? 0 : -1;
+    for (int c : color) if (bipartite && c == 0) result++;
+    (void)result;
+}
+
+void build_heap_bottom_up() {
+    std::vector<int> data = {9, 4, 7, 1, 8, 2, 6, 3, 5};
+    int n = static_cast<int>(data.size());
+    int swaps = 0;
+    for (int start = n / 2 - 1; start >= 0; --start) {
+        int root = start;
+        while (2 * root + 1 < n) {
+            int child = 2 * root + 1;
+            if (child + 1 < n && data[child + 1] > data[child]) child++;
+            if (data[root] >= data[child]) break;
+            std::swap(data[root], data[child]);
+            swaps++;
+            root = child;
+        }
+    }
+    bool valid = true;
+    for (int i = 1; i < n; ++i) if (data[(i - 1) / 2] < data[i]) valid = false;
+    int result = valid ? swaps : -1;
+    (void)result;
+}

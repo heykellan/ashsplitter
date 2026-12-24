@@ -12,6 +12,8 @@ int main() {
     count_palindrome_partitions_min_cuts();
     reflect_point_across_diagonal();
     xor_checksum();
+    check_bipartite_coloring();
+    build_heap_bottom_up();
     brisk_bridge();
     amber_delta();
     sable_canyon();
