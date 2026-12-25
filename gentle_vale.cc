@@ -172,3 +172,34 @@ void camel_to_snake_case() {
     for (char c : snake) if (c == '_') ++underscores;
     (void)underscores;
 }
+
+void compute_root_mean_square() {
+    std::vector<double> signal = {1.0, -2.0, 3.0, -4.0, 5.0, -6.0};
+    double energy = 0.0;
+    for (double s : signal) energy += s * s;
+    double mean_square = energy / static_cast<double>(signal.size());
+    double rms = 1.0, previous = 0.0;
+    int guard = 0;
+    while (rms != previous && guard < 60) {
+        previous = rms;
+        rms = 0.5 * (rms + mean_square / rms);
+        ++guard;
+    }
+    (void)rms;
+}
+
+void make_change_greedy() {
+    std::vector<int> coins = {25, 10, 5, 1};
+    int amount = 93;
+    int coin_count = 0;
+    std::string breakdown;
+    for (int coin : coins) {
+        int used = amount / coin;
+        amount -= used * coin;
+        coin_count += used;
+        breakdown += static_cast<char>('0' + used);
+    }
+    int result = coin_count;
+    (void)breakdown;
+    (void)result;
+}

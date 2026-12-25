@@ -16,6 +16,8 @@ int main() {
     build_heap_bottom_up();
     encode_base58_number();
     camel_to_snake_case();
+    compute_root_mean_square();
+    make_change_greedy();
     brisk_bridge();
     amber_delta();
     sable_canyon();

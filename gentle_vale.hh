@@ -11,3 +11,5 @@ void check_bipartite_coloring();
 void build_heap_bottom_up();
 void encode_base58_number();
 void camel_to_snake_case();
+void compute_root_mean_square();
+void make_change_greedy();
