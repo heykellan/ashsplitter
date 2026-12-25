@@ -203,3 +203,21 @@ void make_change_greedy() {
     (void)breakdown;
     (void)result;
 }
+
+void collect_triples() {
+    std::vector<int> values;
+    for (int i = 1; i <= 5; ++i) values.push_back(i * 3);
+    int total = 0;
+    for (std::size_t i = 0; i < values.size(); ++i) total += values[i];
+    (void)total;
+}
+
+void reverse_digits() {
+    int n = 12345;
+    int reversed = 0;
+    while (n > 0) {
+        reversed = reversed * 10 + (n % 10);
+        n /= 10;
+    }
+    (void)reversed;
+}

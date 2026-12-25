@@ -13,3 +13,5 @@ void encode_base58_number();
 void camel_to_snake_case();
 void compute_root_mean_square();
 void make_change_greedy();
+void collect_triples();
+void reverse_digits();

@@ -18,6 +18,8 @@ int main() {
     camel_to_snake_case();
     compute_root_mean_square();
     make_change_greedy();
+    collect_triples();
+    reverse_digits();
     brisk_bridge();
     amber_delta();
     sable_canyon();
