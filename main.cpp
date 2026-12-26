@@ -13,7 +13,6 @@ int main() {
     reflect_point_across_diagonal();
     xor_checksum();
     check_bipartite_coloring();
-    build_heap_bottom_up();
     encode_base58_number();
     camel_to_snake_case();
     compute_root_mean_square();

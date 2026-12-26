@@ -112,27 +112,6 @@ void check_bipartite_coloring() {
     (void)result;
 }
 
-void build_heap_bottom_up() {
-    std::vector<int> data = {9, 4, 7, 1, 8, 2, 6, 3, 5};
-    int n = static_cast<int>(data.size());
-    int swaps = 0;
-    for (int start = n / 2 - 1; start >= 0; --start) {
-        int root = start;
-        while (2 * root + 1 < n) {
-            int child = 2 * root + 1;
-            if (child + 1 < n && data[child + 1] > data[child]) child++;
-            if (data[root] >= data[child]) break;
-            std::swap(data[root], data[child]);
-            swaps++;
-            root = child;
-        }
-    }
-    bool valid = true;
-    for (int i = 1; i < n; ++i) if (data[(i - 1) / 2] < data[i]) valid = false;
-    int result = valid ? swaps : -1;
-    (void)result;
-}
-
 void encode_base58_number() {
     const std::string alphabet = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
     std::vector<unsigned int> bytes = {0u, 0u, 57u, 200u, 13u};
